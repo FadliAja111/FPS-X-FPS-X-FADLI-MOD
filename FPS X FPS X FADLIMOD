@@ -1,0 +1,178 @@
+repeat task.wait() until game:IsLoaded()
+
+local Players = game:GetService("Players")
+local Lighting = game:GetService("Lighting")
+local MaterialService = game:GetService("MaterialService")
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local Workspace = game:GetService("Workspace")
+
+pcall(function()
+    game:GetService("StarterGui"):SetCore("SendNotification", {
+        Title = "POTATO MODE",
+        Text = "FADLI MOD",
+        Duration = 12
+    })
+end)
+
+if setfpscap then
+    setfpscap(39) 
+end
+
+settings().Rendering.QualityLevel = 0
+settings().Rendering.MeshPartDetailLevel = Enum.MeshPartDetailLevel.Level04
+
+Lighting.GlobalShadows = false
+Lighting.FogEnd = 9e3
+Lighting.ShadowSoftness = 0
+
+for _,v in pairs(Lighting:GetChildren()) do
+    if v:IsA("PostEffect")
+    or v:IsA("SunRaysEffect")
+    or v:IsA("Atmosphere")
+    or v:IsA("Sky")
+    or v:IsA("Clouds")
+    or v:IsA("BloomEffect")
+    or v:IsA("ColorCorrectionEffect")
+    or v:IsA("DepthOfFieldEffect") 
+    or v:IsA("Air") 
+    or v:IsA("Light") 
+    or v:IsA("Fog") then
+        v:Destroy()
+    end
+end
+
+local Terrain = workspace:FindFirstChildOfClass("Terrain")
+if Terrain then
+    Terrain.WaterWaveSize = 0
+    Terrain.WaterWaveSpeed = 0
+    Terrain.WaterReflectance = 0
+    Terrain.WaterTransparency = 1
+end
+
+MaterialService.Use2022Materials = false
+for _,v in pairs(MaterialService:GetChildren()) do
+    v:Destroy()
+end
+
+local function destroyPotato(obj)
+    pcall(function()
+        if obj:IsA("ParticleEmitter")
+        or obj:IsA("Trail")
+        or obj:IsA("Smoke")
+        or obj:IsA("Fire")
+        or obj:IsA("Sparkles")
+        or obj:IsA("Explosion")
+        or obj:IsA("Clothing")
+        or obj:IsA("BaseWrap")
+        or obj:IsA("Decal")
+        or obj:IsA("Texture")
+        or obj:IsA("Sky")
+        or obj:IsA("Atmosphere")
+        or obj:IsA("Clouds")
+        or obj:IsA("PointLight")
+        or obj:IsA("SpotLight")
+        or obj:IsA("SurfaceLight")
+        or obj:IsA("PostEffect")
+        or obj:IsA("SunRaysEffect")
+        or obj:IsA("Shirt")
+        or obj:IsA("Pants")
+        or obj:IsA("ShirtGraphic")
+        or obj:IsA("Hat")
+        or obj:IsA("WrapLayer")
+        or obj:IsA("Accessory")
+        or obj:IsA("MaterialVariant")
+        or obj:IsA("HopperBin") 
+        or obj:IsA("FaceInstance") 
+        or obj:IsA("Face") 
+        or obj:IsA("Air") 
+        or obj:IsA("Grass") 
+        or obj:IsA("LeafyGrass") 
+          or obj:IsA("Light") 
+             or obj:IsA("ExtraLight") 
+                 or obj:IsA("ExtraLightItalic") 
+                   or obj:IsA("Fog")
+                          or obj:IsA("Badge") 
+                           or obj:IsA("GamePass") 
+                               or obj:IsA("ModuleScript") 
+                                   or obj:IsA("LocalScript") 
+                                       or obj:IsA("Script")                                       
+                                         or obj:IsA("Frame") 
+                                           or obj:IsA("ScrollingFrame") 
+                                           or obj:IsA("SunFlare") 
+                                           or obj:IsA("LensFlare") 
+                                           or obj:IsA("GodRays") 
+                                           or obj:IsA("MotionBlurEffect") 
+                                           or obj:IsA("BlurEffect") 
+                                           or obj:IsA("ChromaticAberrationEffect") 
+                                           or obj:IsA("ColorInvertEffect") 
+                                           or obj:IsA("SepiaEffect") 
+                                           or obj:IsA("VignetteEffect")      
+                                                or obj:IsA("Sand") 
+                                                     or obj:IsA("Thin") 
+                                                          or obj:IsA("Bold")    
+                                                          or obj:IsA("NoiseEffect")    
+                                                          or obj:IsA("GrainEffect")    
+                                                          or obj:IsA("ScanLineEffect")    
+                                                          or obj:IsA("DirectionalLight")    
+                                                          or obj:IsA("LightLeak")    
+                                                          or obj:IsA("VolumeLight")   
+                                                          or obj:IsA("Neon")  
+                                                          or obj:IsA("Glow") 
+                                                          or obj:IsA("Effect") 
+                                                          or obj:IsA("Highlight")
+or obj:IsA("SelectionBox")
+or obj:IsA("SelectionSphere")
+or obj:IsA("SurfaceGui")
+or obj:IsA("BillboardGui")
+or obj:IsA("Lighting")
+or obj:IsA("FilmGrainEffect") then                                                                                                                                                                                                                                                                                                                     
+            obj:Destroy()
+        end
+
+        if obj:IsA("MeshPart") then
+            obj.Material = Enum.Material.Plastic
+            obj.Reflectance = 0
+            obj.Transparency = 0
+             obj.TextureID = ""
+            obj.RenderFidelity = Enum.RenderFidelity.Performance
+        end
+
+        if obj:IsA("BasePart") then
+            obj.Material = Enum.Material.Plastic
+            obj.Reflectance = 0
+            obj.CastShadow = false
+        end
+
+        if obj:IsA("Model") then        
+            obj.LevelOfDetail = Enum.ModelLevelOfDetail.Disabled
+        end   
+           if obj:IsA("Face") then
+        obj.Transparency = 1
+    end   
+       if obj:IsA("SpecialMesh") then
+        obj.TextureId = ""
+        obj.Transparency = 1
+    end   
+    if obj:IsA("SurfaceAppearance") then
+        obj:Destroy()
+    end
+          if obj:IsA("Decal") or obj:IsA("Texture") then
+        obj.Transparency = 1
+    end 
+        if obj:IsA("FaceInstance") then
+            obj.Transparency = 1
+            obj.Shiny = 0
+        end
+    end)
+end
+
+for _,v in pairs(character:GetDescendants()) do
+    destroyPotato(v)
+end
+
+for _,v in pairs(Workspace:GetDescendants()) do
+    if not v:IsDescendantOf(player.PlayerGui) then
+        destroyPotato(v)
+    end
+end
